@@ -12,19 +12,25 @@
 <div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
     <div class="col-md-6">
         <h2 class="text-center">Tela de Login</h2>
-        <form method="POST" action="">
+        <?= view('partials/mensagens') ?>
+
+        <?= form_open('login') ?>
             <div class="mb-3">
-                <label for="email" class="form-label">Usuário:</label>
-                <input type="text" class="form-control" id="email" name="email" required>
+                <label for="email" class="form-label">E-mail:</label>
+                <input type="email" class="form-control" id="email" name="email" value="<?= esc(old('email', null, false)) ?>" autocomplete="username" required>
             </div>
 
             <div class="mb-3">
                 <label for="senha" class="form-label">Senha:</label>
-                <input type="password" class="form-control" id="senha" name="senha" required>
+                <input type="password" class="form-control" id="senha" name="senha" autocomplete="current-password" required>
             </div>
 
-            <a href="<?php echo base_url('usuarios'); ?>" class="btn btn-primary">Login</a>
-        </form>
+            <button type="submit" class="btn btn-primary">Entrar</button>
+        <?= form_close() ?>
+
+        <div class="mt-3 text-center">
+            <p>Ainda não tem conta? <a href="<?= base_url('registrar') ?>">Cadastre-se</a>.</p>
+        </div>
     </div>
 </div>
 

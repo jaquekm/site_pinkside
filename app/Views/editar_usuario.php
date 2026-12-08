@@ -12,29 +12,24 @@
     <div class="col-md-6">
         <h2 class="text-center">Editar Usuário</h2>
 
-        <?php if(session()->get('success')): ?>
-            <div class="alert alert-success"><?= session()->get('success') ?></div>
-        <?php endif; ?>
+        <?= view('partials/mensagens') ?>
 
-        <?php if(session()->get('error')): ?>
-            <div class="alert alert-danger"><?= session()->get('error') ?></div>
-        <?php endif; ?>
-
-        <?php echo form_open('editar_usuario/' . $usuario->id); ?>
+        <?php echo form_open('editar_usuario/' . (int) $usuario->id); ?>
 
         <div class="form-group">
             <label for="nome">Nome:</label>
-            <input type="text" class="form-control" id="nome" name="nome" value="<?= $usuario->nome ?>" required>
+            <input type="text" class="form-control" id="nome" name="nome" value="<?= esc(old('nome', $usuario->nome, false)) ?>" required>
         </div>
         
         <div class="form-group">
             <label for="email">Email:</label>
-            <input type="email" class="form-control" id="email" name="email" value="<?= $usuario->email ?>" required>
+            <input type="email" class="form-control" id="email" name="email" value="<?= esc(old('email', $usuario->email, false)) ?>" required>
         </div>
 
         <div class="form-group">
             <label for="senha">Nova Senha:</label>
-            <input type="password" class="form-control" id="senha" name="senha">
+            <input type="password" class="form-control" id="senha" name="senha" autocomplete="new-password">
+            <small class="form-text text-muted">Deixe em branco para manter a senha atual.</small>
         </div>
 
         <button type="submit" class="btn btn-primary">Salvar Alterações</button>

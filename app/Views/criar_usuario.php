@@ -13,24 +13,18 @@
     <div class="col-md-6">
         <h2 class="text-center">Criar Usuário</h2>
 
-        <?php if(session()->get('success')): ?>
-            <div class="alert alert-success"><?= session()->get('success') ?></div>
-        <?php endif; ?>
-
-        <?php if(session()->get('error')): ?>
-            <div class="alert alert-danger"><?= session()->get('error') ?></div>
-        <?php endif; ?>
+        <?= view('partials/mensagens') ?>
 
         <?php echo form_open('registrar'); ?>
 
         <div class="form-group">
             <label for="nome">Nome:</label>
-            <input type="text" class="form-control" id="nome" name="nome" required>
+            <input type="text" class="form-control" id="nome" name="nome" value="<?= esc(old('nome', null, false)) ?>" required>
         </div>
         
         <div class="form-group">
             <label for="email">Email:</label>
-            <input type="email" class="form-control" id="email" name="email" required>
+            <input type="email" class="form-control" id="email" name="email" value="<?= esc(old('email', null, false)) ?>" required>
         </div>
 
         <div class="form-group">

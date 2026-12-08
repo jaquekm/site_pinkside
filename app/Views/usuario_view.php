@@ -12,7 +12,16 @@
 
 <div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
     <div class="col-md-6">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span>Olá, <?= esc(session()->get('usuario_nome')) ?></span>
+            <?= form_open('logout') ?>
+                <button type="submit" class="btn btn-outline-secondary btn-sm">Sair</button>
+            <?= form_close() ?>
+        </div>
+
         <h1 class="text-center">Dados do Usuário</h1>
+
+        <?= view('partials/mensagens') ?>
         <table class="table">
             <thead>
                 <tr>
@@ -22,16 +31,16 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($usuario as $usuario) : ?>
+                <?php foreach ($usuario as $item) : ?>
                     <tr>
-                        <td><?= $usuario->nome; ?></td>
-                        <td><?= $usuario->email; ?></td>
+                        <td><?= esc($item->nome) ?></td>
+                        <td><?= esc($item->email) ?></td>
                         <td> 
                             <div class="d-flex">
-                                <form action="<?= base_url('usuario/deletar/'.$usuario->id) ?>" method="post">
+                                <?= form_open('usuario/deletar/' . (int) $item->id) ?>
                                     <button type="submit" class="btn btn-danger">Deletar</button>
-                                </form>
-                                <a href="<?= base_url('editar_usuario/'.$usuario->id) ?>" class="btn btn-primary">Editar</a>
+                                <?= form_close() ?>
+                                <a href="<?= base_url('editar_usuario/' . (int) $item->id) ?>" class="btn btn-primary">Editar</a>
                             </div>
                         </td>
                     </tr>
