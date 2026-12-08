@@ -1,35 +1,24 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-    <meta charset="UTF-8">
-    <meta name="keywords" content="HTML, CSS, JavaScript">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-</head>
-<body>
+<?= $this->extend('layouts/base') ?>
+<?php $this->setVar('titulo', 'Entrar') ?>
 
-<div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
-    <div class="col-md-6">
-        <h2 class="text-center">Tela de Login</h2>
-        <form method="POST" action="">
-            <div class="mb-3">
-                <label for="email" class="form-label">Usuário:</label>
-                <input type="text" class="form-control" id="email" name="email" required>
-            </div>
+<?= $this->section('conteudo') ?>
+<div class="card cartao-formulario">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="h3 mb-1">Entrar</h1>
+        <p class="text-body-secondary mb-4">Acesse com seu e-mail e senha.</p>
 
-            <div class="mb-3">
-                <label for="senha" class="form-label">Senha:</label>
-                <input type="password" class="form-control" id="senha" name="senha" required>
-            </div>
+        <?= view('partials/mensagens') ?>
 
-            <a href="<?php echo base_url('usuarios'); ?>" class="btn btn-primary">Login</a>
-        </form>
+        <?= form_open('login') ?>
+            <?= view('partials/campo', ['nome' => 'email', 'rotulo' => 'E-mail', 'tipo' => 'email', 'valor' => old('email', null, false), 'autocomplete' => 'username'], ['saveData' => false]) ?>
+            <?= view('partials/campo', ['nome' => 'senha', 'rotulo' => 'Senha', 'tipo' => 'password', 'autocomplete' => 'current-password'], ['saveData' => false]) ?>
+
+            <button type="submit" class="btn btn-primary w-100 mt-2">Entrar</button>
+        <?= form_close() ?>
+
+        <p class="text-center mt-4 mb-0">
+            Ainda não tem conta? <a href="<?= base_url('registrar') ?>">Crie uma agora</a>.
+        </p>
     </div>
 </div>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-</body>
-</html>
+<?= $this->endSection() ?>
