@@ -1,48 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Usuário</title>
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+<?= $this->extend('layouts/base') ?>
+<?php $this->setVar('titulo', 'Editar usuário') ?>
 
-<div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
-    <div class="col-md-6">
-        <h2 class="text-center">Editar Usuário</h2>
+<?= $this->section('conteudo') ?>
+<div class="card cartao-formulario">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="h3 mb-1">Editar usuário</h1>
+        <p class="text-body-secondary mb-4">Altere os dados de <?= esc($usuario->nome) ?>.</p>
 
         <?= view('partials/mensagens') ?>
 
-        <?php echo form_open('editar_usuario/' . (int) $usuario->id); ?>
+        <?= form_open('editar_usuario/' . (int) $usuario->id) ?>
+            <?= view('partials/campo', ['nome' => 'nome', 'rotulo' => 'Nome', 'valor' => old('nome', $usuario->nome, false), 'autocomplete' => 'name'], ['saveData' => false]) ?>
+            <?= view('partials/campo', ['nome' => 'email', 'rotulo' => 'E-mail', 'tipo' => 'email', 'valor' => old('email', $usuario->email, false), 'autocomplete' => 'email'], ['saveData' => false]) ?>
+            <?= view('partials/campo', ['nome' => 'senha', 'rotulo' => 'Nova senha', 'tipo' => 'password', 'autocomplete' => 'new-password', 'obrigatorio' => false, 'ajuda' => 'Deixe em branco para manter a senha atual.'], ['saveData' => false]) ?>
 
-        <div class="form-group">
-            <label for="nome">Nome:</label>
-            <input type="text" class="form-control" id="nome" name="nome" value="<?= esc(old('nome', $usuario->nome, false)) ?>" required>
-        </div>
-        
-        <div class="form-group">
-            <label for="email">Email:</label>
-            <input type="email" class="form-control" id="email" name="email" value="<?= esc(old('email', $usuario->email, false)) ?>" required>
-        </div>
-
-        <div class="form-group">
-            <label for="senha">Nova Senha:</label>
-            <input type="password" class="form-control" id="senha" name="senha" autocomplete="new-password">
-            <small class="form-text text-muted">Deixe em branco para manter a senha atual.</small>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
-        <div class="mt-3 text-center">
-            <p><a href="<?= base_url('usuarios') ?>">Voltar para a lista de usuários</a>.</p>
-        </div>
-
-        <?php echo form_close(); ?>
+            <div class="d-flex gap-2 mt-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">Salvar alterações</button>
+                <a href="<?= base_url('usuarios') ?>" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        <?= form_close() ?>
     </div>
 </div>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-</body>
-</html>
+<?= $this->endSection() ?>

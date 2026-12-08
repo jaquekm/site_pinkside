@@ -74,7 +74,8 @@ final class UsuariosTest extends CIUnitTestCase
         $result = $this->get('login');
 
         $result->assertOK();
-        $result->assertSee('<button type="submit" class="btn btn-primary">Entrar</button>');
+        $result->assertSee('<form action="' . base_url('login') . '"');
+        $result->assertSee('<button type="submit" class="btn btn-primary w-100 mt-2">Entrar</button>');
         $result->assertDontSee('href="' . base_url('usuarios') . '" class="btn btn-primary">Login');
     }
 
@@ -156,6 +157,17 @@ final class UsuariosTest extends CIUnitTestCase
         $this->assertTrue(password_verify('segredo1', $usuario->senha));
     }
 
+    public function testCadastroFeitoPorQuemEstaLogadoVoltaParaALista(): void
+    {
+        $this->withSession($this->logado())->post('registrar', [
+            'nome'  => 'Bruno Lima',
+            'email' => 'bruno@example.com',
+            'senha' => 'segredo1',
+        ])->assertRedirectTo('/usuarios');
+
+        $this->seeInDatabase('usuarios', ['email' => 'bruno@example.com']);
+    }
+
     public function testCadastroRecusaEmailRepetido(): void
     {
         $result = $this->post('registrar', [
@@ -205,6 +217,46 @@ final class UsuariosTest extends CIUnitTestCase
         $result->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;');
     }
 
+    public function testNomeComAspasEhEscapadoNaConfirmacaoDeExclusao(): void
+    {
+        (new UsuarioModel())->insert([
+            'nome'       => 'Zé "x" onclick=alert(1)',
+            'email'      => 'aspas@example.com',
+            'senha'      => 'x',
+            'created_at' => date('Y-m-d H:i:s'),
+        ]);
+
+        $result = $this->withSession($this->logado())->get('usuarios');
+
+        $this->assertStringContainsString(
+            'data-confirmar="Excluir Zé &quot;x&quot; onclick=alert(1)? Essa ação não pode ser desfeita."',
+            $result->response()->getBody()
+        );
+        $this->assertStringNotContainsString('"x" onclick', $result->response()->getBody());
+    }
+
+    // Visual
+
+    public function testListaMostraQuemEstaLogadoEOMenu(): void
+    {
+        $result = $this->withSession($this->logado())->get('usuarios');
+
+        $result->assertSee('1 pessoa cadastrada');
+        $result->assertSee('>você</span>');
+        $result->assertSee('<html lang="pt-BR">');
+        $this->assertStringContainsString('<title>Usuários · PinkSide</title>', $result->response()->getBody());
+        $result->assertSee('Sair</button>');
+    }
+
+    public function testPaginasPublicasNaoMostramMenuDeUsuarioLogado(): void
+    {
+        $result = $this->get('login');
+
+        $result->assertSee('Criar conta');
+        $result->assertDontSee('Sair</button>');
+        $result->assertDontSee('Novo usuário');
+    }
+
     // 6. CSRF e exclusão só por POST
 
     public function testExclusaoPorGetNaoExiste(): void
@@ -224,7 +276,7 @@ final class UsuariosTest extends CIUnitTestCase
         ]);
 
         $this->withSession($this->logado())->post('usuario/deletar/' . $outro)
-            ->assertRedirectTo('/usuario_deletado');
+            ->assertRedirectTo('/usuarios');
 
         $this->dontSeeInDatabase('usuarios', ['id' => $outro]);
     }

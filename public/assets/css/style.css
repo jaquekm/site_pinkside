@@ -1,0 +1,75 @@
+/* Identidade visual do PinkSide, sobre o Bootstrap 5.
+   O rosa principal (#c0266f) tem contraste 5,6:1 com texto branco. */
+:root {
+    --ps-rosa: #c0266f;
+    --ps-rosa-escuro: #a61e5f;
+    --ps-rosa-ativo: #8c1a50;
+    --ps-rosa-claro: #fbe9f1;
+    --ps-fundo: #faf7f9;
+
+    --bs-link-color: var(--ps-rosa);
+    --bs-link-color-rgb: 192, 38, 111;
+    --bs-link-hover-color: var(--ps-rosa-ativo);
+    --bs-link-hover-color-rgb: 140, 26, 80;
+}
+
+body {
+    background-color: var(--ps-fundo);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--ps-rosa);
+    --bs-btn-border-color: var(--ps-rosa);
+    --bs-btn-hover-bg: var(--ps-rosa-escuro);
+    --bs-btn-hover-border-color: var(--ps-rosa-escuro);
+    --bs-btn-active-bg: var(--ps-rosa-ativo);
+    --bs-btn-active-border-color: var(--ps-rosa-ativo);
+    --bs-btn-disabled-bg: var(--ps-rosa);
+    --bs-btn-disabled-border-color: var(--ps-rosa);
+    --bs-btn-focus-shadow-rgb: 192, 38, 111;
+}
+
+.form-control:focus,
+.form-check-input:focus {
+    border-color: #e591b8;
+    box-shadow: 0 0 0 .25rem rgba(192, 38, 111, .2);
+}
+
+.navbar-brand {
+    letter-spacing: -.01em;
+}
+
+.navbar-brand .marca {
+    color: var(--ps-rosa);
+}
+
+.navbar .nav-link.active {
+    color: var(--ps-rosa);
+}
+
+.card {
+    border: 0;
+    border-radius: .75rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 6px 20px rgba(0, 0, 0, .05);
+}
+
+.cartao-formulario {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.selo-voce {
+    background-color: var(--ps-rosa-claro);
+    color: var(--ps-rosa-ativo);
+    font-weight: 500;
+}
+
+.table > :not(caption) > * > * {
+    padding-top: .85rem;
+    padding-bottom: .85rem;
+}
+
+.estado-vazio .bi {
+    font-size: 2.5rem;
+    color: var(--ps-rosa);
+}
