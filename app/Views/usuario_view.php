@@ -1,56 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php $idLogado = (int) session()->get('usuario_id'); ?>
+<?= $this->extend('layouts/base') ?>
+<?php $this->setVar('titulo', 'Usuários') ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dados do Usuário</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-</head>
-
-<body>
-
-<div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
-    <div class="col-md-6">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <span>Olá, <?= esc(session()->get('usuario_nome')) ?></span>
-            <?= form_open('logout') ?>
-                <button type="submit" class="btn btn-outline-secondary btn-sm">Sair</button>
-            <?= form_close() ?>
-        </div>
-
-        <h1 class="text-center">Dados do Usuário</h1>
-
-        <?= view('partials/mensagens') ?>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Email</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($usuario as $item) : ?>
-                    <tr>
-                        <td><?= esc($item->nome) ?></td>
-                        <td><?= esc($item->email) ?></td>
-                        <td> 
-                            <div class="d-flex">
-                                <?= form_open('usuario/deletar/' . (int) $item->id) ?>
-                                    <button type="submit" class="btn btn-danger">Deletar</button>
-                                <?= form_close() ?>
-                                <a href="<?= base_url('editar_usuario/' . (int) $item->id) ?>" class="btn btn-primary">Editar</a>
-                            </div>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-        <a href="<?= base_url('/') ?>" class="btn btn-primary">Criar Usuário</a>
+<?= $this->section('conteudo') ?>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-0">Usuários</h1>
+        <p class="text-body-secondary mb-0">
+            <?= count($usuarios) === 1 ? '1 pessoa cadastrada' : count($usuarios) . ' pessoas cadastradas' ?>
+        </p>
     </div>
+    <a href="<?= base_url('registrar') ?>" class="btn btn-primary">
+        <i class="bi bi-person-plus" aria-hidden="true"></i> Novo usuário
+    </a>
 </div>
 
-</body>
+<?= view('partials/mensagens') ?>
 
-</html>
+<div class="card">
+    <?php if ($usuarios === []): ?>
+        <div class="card-body text-center py-5 estado-vazio">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <p class="mt-3 mb-0">Nenhum usuário cadastrado ainda.</p>
+        </div>
+    <?php else: ?>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-4">Nome</th>
+                        <th scope="col" class="d-none d-sm-table-cell">E-mail</th>
+                        <th scope="col" class="d-none d-md-table-cell">Cadastrado em</th>
+                        <th scope="col" class="text-end pe-4"><span class="d-none d-sm-inline">Ações</span><span class="visually-hidden d-sm-none">Ações</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($usuarios as $item): ?>
+                        <tr>
+                            <td class="ps-4">
+                                <?= esc($item->nome) ?>
+                                <?php if ((int) $item->id === $idLogado): ?>
+                                    <span class="badge rounded-pill selo-voce ms-1">você</span>
+                                <?php endif; ?>
+                                <div class="small text-body-secondary text-break d-sm-none"><?= esc($item->email) ?></div>
+                            </td>
+                            <td class="d-none d-sm-table-cell"><?= esc($item->email) ?></td>
+                            <td class="d-none d-md-table-cell text-body-secondary">
+                                <?= $item->created_at ? esc($item->created_at->format('d/m/Y')) : '—' ?>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="d-inline-flex gap-2">
+                                    <a href="<?= base_url('editar_usuario/' . (int) $item->id) ?>" class="btn btn-sm btn-outline-secondary" aria-label="Editar <?= esc($item->nome, 'attr') ?>" title="Editar">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i><span class="d-none d-md-inline ms-1">Editar</span>
+                                    </a>
+                                    <?= form_open('usuario/deletar/' . (int) $item->id, [
+                                        'data-confirmar' => (int) $item->id === $idLogado
+                                            ? 'Excluir a sua própria conta? Você será desconectado.'
+                                            : 'Excluir ' . $item->nome . '? Essa ação não pode ser desfeita.',
+                                    ]) ?>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Excluir <?= esc($item->nome, 'attr') ?>" title="Excluir">
+                                            <i class="bi bi-trash" aria-hidden="true"></i><span class="d-none d-md-inline ms-1">Excluir</span>
+                                        </button>
+                                    <?= form_close() ?>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</div>
+<?= $this->endSection() ?>

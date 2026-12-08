@@ -1,48 +1,35 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Criar Usuário</title>
-    <meta charset="UTF-8">
-    <meta name="keywords" content="HTML, CSS, JavaScript">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+<?php $logado = (bool) session()->get('usuario_id'); ?>
+<?= $this->extend('layouts/base') ?>
+<?php $this->setVar('titulo', $logado ? 'Novo usuário' : 'Criar conta') ?>
 
-<div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
-    <div class="col-md-6">
-        <h2 class="text-center">Criar Usuário</h2>
+<?= $this->section('conteudo') ?>
+<div class="card cartao-formulario">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="h3 mb-1"><?= $logado ? 'Novo usuário' : 'Criar conta' ?></h1>
+        <p class="text-body-secondary mb-4">
+            <?= $logado ? 'Cadastre uma nova pessoa no sistema.' : 'Preencha os dados abaixo para começar.' ?>
+        </p>
 
         <?= view('partials/mensagens') ?>
 
-        <?php echo form_open('registrar'); ?>
+        <?= form_open('registrar') ?>
+            <?= view('partials/campo', ['nome' => 'nome', 'rotulo' => 'Nome', 'valor' => old('nome', null, false), 'autocomplete' => 'name'], ['saveData' => false]) ?>
+            <?= view('partials/campo', ['nome' => 'email', 'rotulo' => 'E-mail', 'tipo' => 'email', 'valor' => old('email', null, false), 'autocomplete' => 'email'], ['saveData' => false]) ?>
+            <?= view('partials/campo', ['nome' => 'senha', 'rotulo' => 'Senha', 'tipo' => 'password', 'autocomplete' => 'new-password', 'ajuda' => 'Pelo menos 6 caracteres.'], ['saveData' => false]) ?>
 
-        <div class="form-group">
-            <label for="nome">Nome:</label>
-            <input type="text" class="form-control" id="nome" name="nome" value="<?= esc(old('nome', null, false)) ?>" required>
-        </div>
-        
-        <div class="form-group">
-            <label for="email">Email:</label>
-            <input type="email" class="form-control" id="email" name="email" value="<?= esc(old('email', null, false)) ?>" required>
-        </div>
+            <div class="d-flex gap-2 mt-2">
+                <button type="submit" class="btn btn-primary flex-grow-1"><?= $logado ? 'Cadastrar usuário' : 'Criar conta' ?></button>
+                <?php if ($logado): ?>
+                    <a href="<?= base_url('usuarios') ?>" class="btn btn-outline-secondary">Cancelar</a>
+                <?php endif; ?>
+            </div>
+        <?= form_close() ?>
 
-        <div class="form-group">
-            <label for="senha">Senha:</label>
-            <input type="password" class="form-control" id="senha" name="senha" required>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Criar Usuário</button>
-        <div class="mt-3 text-center">
-            <p>Já possui uma conta? Faça login <a href="<?= base_url('login') ?>">aqui</a>.</p>
-        </div>
-
-        <?php echo form_close(); ?>
+        <?php if (! $logado): ?>
+            <p class="text-center mt-4 mb-0">
+                Já tem conta? <a href="<?= base_url('login') ?>">Entrar</a>.
+            </p>
+        <?php endif; ?>
     </div>
 </div>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-</body>
-</html>
+<?= $this->endSection() ?>

@@ -2,7 +2,6 @@
 
 namespace App\Controllers;
 
-use App\Controllers\BaseController;
 use App\Entities\User;
 use App\Models\UsuarioModel;
 use App\Services\AuthService;
@@ -39,9 +38,11 @@ class UserController extends BaseController
         $this->authService  = new AuthService();
     }
 
-    public function index()
+    public function listar()
     {
-        return view('criar_usuario');
+        return view('usuario_view', [
+            'usuarios' => $this->usuarioModel->orderBy('nome')->findAll(),
+        ]);
     }
 
     public function criarUsuario()
@@ -71,7 +72,12 @@ class UserController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Erro ao criar o usuário. Por favor, tente novamente.');
         }
 
-        return redirect()->to('/login')->with('success', 'Usuário criado com sucesso! Faça login para continuar.');
+        // Quem já está logado volta para a lista; quem está se cadastrando vai para o login.
+        if (session()->get('usuario_id')) {
+            return redirect()->to('/usuarios')->with('success', 'Usuário criado com sucesso!');
+        }
+
+        return redirect()->to('/login')->with('success', 'Conta criada com sucesso! Faça login para continuar.');
     }
 
     public function editarUsuario($id)
@@ -175,12 +181,7 @@ class UserController extends BaseController
             return $this->encerrarSessao('Sua conta foi deletada.');
         }
 
-        return redirect()->to('/usuario_deletado')->with('success', 'Usuário deletado com sucesso!');
-    }
-
-    public function usuarioDeletado()
-    {
-        return view('usuario_deletado');
+        return redirect()->to('/usuarios')->with('success', 'Usuário excluído com sucesso.');
     }
 
     public function logout()
