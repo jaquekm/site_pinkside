@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Entities\User;
 use App\Models\UsuarioModel;
-use CodeIgniter\Config\Factories;
 
 class AuthService{
 
@@ -12,24 +11,21 @@ class AuthService{
 
     public function __construct()
     {
-        $this->userModel = service('UsuarioModel');
-        $this->userModel = Factories::models(UsuarioModel::class);
         $this->userModel = new UsuarioModel();
-        
     }
 
-    /* 'userModel' => UserModel::class, */
-    public function authenticate(string $email, string $senha){
-
+    /**
+     * Confere e-mail e senha. Devolve o usuário quando estão corretos, ou null.
+     */
+    public function authenticate(string $email, string $senha): ?User
+    {
         $user = $this->userModel->getUser($email);
-      /*   debug(password_verify($senha, $user->senha)); */
-        if($user && password_verify($senha, $user->senha)){
-           
-            return true;
-        }else{
-          
-            return false;
+
+        if ($user && password_verify($senha, (string) $user->senha)) {
+            return $user;
         }
+
+        return null;
     }
 
     public function criarUsuario($email, $senha = null, $dados = [])
